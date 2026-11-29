@@ -835,74 +835,73 @@ from v_kpis]]></xml-property>
         </simple-master-page>
     </page-setup>
     <body>
-        <label id="102">
-            <property name="style">section-heading</property>
-            <text-property name="text">Zusammenfassung</text-property>
-        </label>
-        <text-data id="103">
-            <property name="dataSet">summary</property>
-            <list-property name="boundDataColumns">
-                <structure>
-                    <property name="name">summary_html</property>
-                    <text-property name="displayName">summary_html</text-property>
-                    <expression name="expression" type="javascript">dataSetRow["summary_html"]</expression>
-                    <property name="dataType">string</property>
-                </structure>
-            </list-property>
-            <expression name="valueExpr">row["summary_html"]</expression>
-            <property name="contentType">html</property>
-        </text-data>
-        <text-data id="104">
-            <property name="style">foonote</property>
-            <property name="dataSet">summary</property>
-            <list-property name="boundDataColumns">
-                <structure>
-                    <property name="name">summary_html</property>
-                    <text-property name="displayName">summary_html</text-property>
-                    <expression name="expression" type="javascript">dataSetRow["summary_html"]</expression>
-                    <property name="dataType">string</property>
-                </structure>
-                <structure>
-                    <property name="name">model</property>
-                    <text-property name="displayName">model</text-property>
-                    <expression name="expression" type="javascript">dataSetRow["model"]</expression>
-                    <property name="dataType">string</property>
-                </structure>
-                <structure>
-                    <property name="name">needs_review</property>
-                    <text-property name="displayName">needs_review</text-property>
-                    <expression name="expression" type="javascript">dataSetRow["needs_review"]</expression>
-                    <property name="dataType">integer</property>
-                </structure>
-                <structure>
-                    <property name="name">created_text</property>
-                    <text-property name="displayName">created_text</text-property>
-                    <expression name="expression" type="javascript">dataSetRow["created_text"]</expression>
-                    <property name="dataType">string</property>
-                </structure>
-            </list-property>
-            <expression name="valueExpr">"KI-generiert (" + row["model"] + ", " + row["created_text"] + "). "&#13;
-  + "Zahlen aus der Datenbank, Text nicht manuell geprüft."&#13;
-  + (row["needs_review"] ? " ⚠ Bitte prüfen: enthält Zahlen, die nicht in den Daten stehen." : "")</expression>
-            <property name="contentType">html</property>
-        </text-data>
         <grid id="60">
             <property name="width">100%</property>
             <column id="61">
                 <property name="fontFamily">"Arial Black"</property>
-                <property name="width">30%</property>
+                <property name="width">20%</property>
             </column>
             <column id="62">
-                <property name="width">70%</property>
+                <property name="width">80%</property>
             </column>
             <row id="63">
                 <cell id="64">
                     <property name="style">sidebar</property>
-                    <property name="verticalAlign">top</property>
-                    <label id="66">
+                    <label id="102">
                         <property name="style">section-heading</property>
-                        <text-property name="text">Databasis</text-property>
+                        <property name="fontFamily">"Arial Black"</property>
+                        <property name="fontSize">8pt</property>
+                        <text-property name="text">Zusammenfassung</text-property>
                     </label>
+                    <text-data id="103">
+                        <property name="style">section-heading</property>
+                        <property name="fontSize">8pt</property>
+                        <property name="dataSet">summary</property>
+                        <list-property name="boundDataColumns">
+                            <structure>
+                                <property name="name">summary_html</property>
+                                <text-property name="displayName">summary_html</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["summary_html"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                        </list-property>
+                        <expression name="valueExpr">row["summary_html"]</expression>
+                        <property name="contentType">html</property>
+                    </text-data>
+                    <text-data id="104">
+                        <property name="style">foonote</property>
+                        <property name="dataSet">summary</property>
+                        <list-property name="boundDataColumns">
+                            <structure>
+                                <property name="name">summary_html</property>
+                                <text-property name="displayName">summary_html</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["summary_html"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">model</property>
+                                <text-property name="displayName">model</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["model"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">needs_review</property>
+                                <text-property name="displayName">needs_review</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["needs_review"]</expression>
+                                <property name="dataType">integer</property>
+                            </structure>
+                            <structure>
+                                <property name="name">created_text</property>
+                                <text-property name="displayName">created_text</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["created_text"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                        </list-property>
+                        <expression name="valueExpr">"KI-generiert (" + row["model"] + ", " + row["created_text"] + "). "&#13;
+  + "Zahlen aus der Datenbank, Text nicht manuell geprüft."&#13;
+  + (row["needs_review"] ? " ⚠ Bitte prüfen: enthält Zahlen, die nicht in den Daten stehen." : "")</expression>
+                        <property name="contentType">html</property>
+                    </text-data>
                 </cell>
                 <cell id="65">
                     <property name="style">section-heading</property>
@@ -915,41 +914,8 @@ from v_kpis]]></xml-property>
                         <property name="style">foonote</property>
                         <text-property name="text">* Anteil der Anzeigen, die den Skill mindestens einmal nennen.</text-property>
                     </label>
-                </cell>
-            </row>
-        </grid>
-        <text-data id="52">
-            <property name="dataSet">overview</property>
-            <list-property name="boundDataColumns">
-                <structure>
-                    <property name="name">relevant_jobs</property>
-                    <text-property name="displayName">relevant_jobs</text-property>
-                    <expression name="expression" type="javascript">dataSetRow["relevant_jobs"]</expression>
-                    <property name="dataType">decimal</property>
-                </structure>
-            </list-property>
-            <expression name="valueExpr">"Basis: " + row["relevant_jobs"] + " relevante Stellenanzeigen, Region Germany"</expression>
-            <property name="contentType">html</property>
-        </text-data>
-        <text-data id="100">
-            <property name="style">subtitle</property>
-            <property name="fontFamily">"Arabic Transparent"</property>
-            <property name="color">#000000</property>
-            <property name="paddingBottom">8pt</property>
-            <property name="dataSet">kpis</property>
-            <list-property name="boundDataColumns">
-                <structure>
-                    <property name="name">data_as_of</property>
-                    <text-property name="displayName">data_as_of</text-property>
-                    <expression name="expression" type="javascript">dataSetRow["data_as_of"]</expression>
-                    <property name="dataType">date</property>
-                </structure>
-            </list-property>
-            <expression name="valueExpr">"Stichtag: " + row["data_as_of"]</expression>
-            <property name="contentType">auto</property>
-        </text-data>
-        <extended-item extensionName="Chart" id="54">
-            <xml-property name="xmlRepresentation"><![CDATA[<model:ChartWithAxes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:attribute="http://www.birt.eclipse.org/ChartModelAttribute" xmlns:data="http://www.birt.eclipse.org/ChartModelData" xmlns:layout="http://www.birt.eclipse.org/ChartModelLayout" xmlns:model="http://www.birt.eclipse.org/ChartModel" xmlns:type="http://www.birt.eclipse.org/ChartModelType">
+                    <extended-item extensionName="Chart" id="54">
+                        <xml-property name="xmlRepresentation"><![CDATA[<model:ChartWithAxes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:attribute="http://www.birt.eclipse.org/ChartModelAttribute" xmlns:data="http://www.birt.eclipse.org/ChartModelData" xmlns:layout="http://www.birt.eclipse.org/ChartModelLayout" xmlns:model="http://www.birt.eclipse.org/ChartModel" xmlns:type="http://www.birt.eclipse.org/ChartModelType">
   <Version>2.6.1</Version>
   <Type>Bar Chart</Type>
   <SubType>Stacked</SubType>
@@ -2063,27 +2029,62 @@ from v_kpis]]></xml-property>
   </Rotation>
 </model:ChartWithAxes>
 ]]></xml-property>
-            <property name="outputFormat">SVG</property>
-            <property name="inheritColumns">false</property>
-            <property name="height">196.125pt</property>
-            <property name="width">392.25pt</property>
-            <property name="dataSet">top10</property>
+                        <property name="outputFormat">SVG</property>
+                        <property name="inheritColumns">false</property>
+                        <property name="height">196.125pt</property>
+                        <property name="width">392.25pt</property>
+                        <property name="dataSet">top10</property>
+                        <list-property name="boundDataColumns">
+                            <structure>
+                                <property name="name">skill</property>
+                                <text-property name="displayName">skill</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["skill"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">share_pct</property>
+                                <text-property name="displayName">share_pct</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["share_pct"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                        </list-property>
+                    </extended-item>
+                </cell>
+            </row>
+        </grid>
+        <text-data id="52">
+            <property name="dataSet">overview</property>
             <list-property name="boundDataColumns">
                 <structure>
-                    <property name="name">skill</property>
-                    <text-property name="displayName">skill</text-property>
-                    <expression name="expression" type="javascript">dataSetRow["skill"]</expression>
-                    <property name="dataType">string</property>
-                </structure>
-                <structure>
-                    <property name="name">share_pct</property>
-                    <text-property name="displayName">share_pct</text-property>
-                    <expression name="expression" type="javascript">dataSetRow["share_pct"]</expression>
+                    <property name="name">relevant_jobs</property>
+                    <text-property name="displayName">relevant_jobs</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["relevant_jobs"]</expression>
                     <property name="dataType">decimal</property>
                 </structure>
             </list-property>
-        </extended-item>
+            <expression name="valueExpr">"Basis: " + row["relevant_jobs"] + " relevante Stellenanzeigen, Region Germany"</expression>
+            <property name="contentType">html</property>
+        </text-data>
+        <text-data id="100">
+            <property name="style">subtitle</property>
+            <property name="fontFamily">"Arabic Transparent"</property>
+            <property name="color">#000000</property>
+            <property name="paddingBottom">8pt</property>
+            <property name="dataSet">kpis</property>
+            <list-property name="boundDataColumns">
+                <structure>
+                    <property name="name">data_as_of</property>
+                    <text-property name="displayName">data_as_of</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["data_as_of"]</expression>
+                    <property name="dataType">date</property>
+                </structure>
+            </list-property>
+            <expression name="valueExpr">"Stichtag: " + row["data_as_of"]</expression>
+            <property name="contentType">auto</property>
+        </text-data>
         <table id="23">
+            <property name="verticalAlign">middle</property>
+            <property name="display">inline</property>
             <property name="dataSet">top_skills</property>
             <list-property name="boundDataColumns">
                 <structure>
@@ -2111,28 +2112,43 @@ from v_kpis]]></xml-property>
                     <property name="dataType">decimal</property>
                 </structure>
             </list-property>
-            <column id="47"/>
-            <column id="48"/>
-            <column id="49"/>
-            <column id="50"/>
+            <column id="47">
+                <property name="textAlign">left</property>
+            </column>
+            <column id="48">
+                <property name="textAlign">right</property>
+            </column>
+            <column id="49">
+                <property name="textAlign">right</property>
+            </column>
+            <column id="50">
+                <property name="textAlign">right</property>
+            </column>
             <header>
                 <row id="24">
+                    <property name="style">section-heading</property>
+                    <property name="color">gray</property>
+                    <property name="verticalAlign">middle</property>
                     <cell id="25">
+                        <property name="verticalAlign">top</property>
                         <label id="26">
                             <text-property name="text">skill</text-property>
                         </label>
                     </cell>
                     <cell id="27">
+                        <property name="verticalAlign">top</property>
                         <label id="28">
                             <text-property name="text">category</text-property>
                         </label>
                     </cell>
                     <cell id="29">
+                        <property name="verticalAlign">top</property>
                         <label id="30">
                             <text-property name="text">number of jobs</text-property>
                         </label>
                     </cell>
                     <cell id="31">
+                        <property name="verticalAlign">top</property>
                         <label id="32">
                             <text-property name="text">share (%)</text-property>
                         </label>
@@ -2141,22 +2157,28 @@ from v_kpis]]></xml-property>
             </header>
             <detail>
                 <row id="33">
+                    <property name="textAlign">right</property>
+                    <property name="verticalAlign">middle</property>
                     <cell id="34">
+                        <property name="verticalAlign">top</property>
                         <data id="35">
                             <property name="resultSetColumn">skill</property>
                         </data>
                     </cell>
                     <cell id="36">
+                        <property name="verticalAlign">top</property>
                         <data id="37">
                             <property name="resultSetColumn">category</property>
                         </data>
                     </cell>
                     <cell id="38">
+                        <property name="verticalAlign">top</property>
                         <data id="39">
                             <property name="resultSetColumn">job_count</property>
                         </data>
                     </cell>
                     <cell id="40">
+                        <property name="verticalAlign">top</property>
                         <data id="41">
                             <property name="resultSetColumn">share_pct</property>
                         </data>
@@ -2165,10 +2187,18 @@ from v_kpis]]></xml-property>
             </detail>
             <footer>
                 <row id="42">
-                    <cell id="43"/>
-                    <cell id="44"/>
-                    <cell id="45"/>
-                    <cell id="46"/>
+                    <cell id="43">
+                        <property name="verticalAlign">top</property>
+                    </cell>
+                    <cell id="44">
+                        <property name="verticalAlign">top</property>
+                    </cell>
+                    <cell id="45">
+                        <property name="verticalAlign">top</property>
+                    </cell>
+                    <cell id="46">
+                        <property name="verticalAlign">top</property>
+                    </cell>
                 </row>
             </footer>
         </table>
