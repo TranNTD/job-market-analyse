@@ -16,6 +16,10 @@ Write-Host "3/4 Counting skills ..."
 & $Python -m processing.count_skills
 if ($LASTEXITCODE -ne 0) { Write-Host "Counting Skills failed"; exit 1}
 
+Write-Host "Generating AI summary ..."
+& $Python -m processing.summarize_report
+if ($LASTEXITCODE -ne 0) { Write-Host "Summary failed"; exit 1 }
+
 Write-Host "4/4 Creating report ..."
 .\report\run_report.ps1 $args
 if ($LASTEXITCODE -ne 0) { Write-Host "Creating report failed"; exit 1}
