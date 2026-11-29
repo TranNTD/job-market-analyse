@@ -24,4 +24,8 @@ Write-Host "4/4 Creating report ..."
 .\report\run_report.ps1 $args
 if ($LASTEXITCODE -ne 0) { Write-Host "Creating report failed"; exit 1}
 
+Write-Host "Stop Docker"
+docker compose stop
+if ($LASTEXITCODE -ne 0) { Write-Host "Docker failed"; exit 1 }
+
 Write-Host "Done."
