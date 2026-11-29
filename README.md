@@ -75,3 +75,12 @@ pytest -v
 **Bericht:** In `report/run_report.ps1` die Pfade zur BIRT Runtime und zum JDBC-Treiber an den eigenen Rechner anpassen.
 
 ## Benutzung
+
+```powershell
+# 1. Job pulling
+python .\ingestion\jobs_pull.py
+
+# 2. Run pipeline
+.\run_pipeline.ps1 [pdf\pptx]
+
+```
